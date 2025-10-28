@@ -1,4 +1,4 @@
-import { Sequelize } from "sequelize";
+import { or, Op, Sequelize } from "sequelize";
 const sequelize = new Sequelize("sequelize_video", "root", "Ayomide20?", {
   dialect: "mysql",
   host: "localhost",
@@ -43,14 +43,10 @@ const User = sequelize.define(
 User.sync({ alter: true })
   .then(() => {
     //working with updated products
-    return User.findAll({
-      attributes: { exclude: ["password"] },
-    });
+    return User.sum("age");
   })
   .then((data) => {
-    data.forEach((element) => {
-      console.log(element.toJSON());
-    });
+    console.log(data);
   })
   .catch((err) => {
     console.log(err);
